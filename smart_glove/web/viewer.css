@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font: 14px/1.4 system-ui, sans-serif; color: #1b2327; background: #e9edee; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.panel { position: fixed; top: 12px; right: 12px; width: 340px; max-height: calc(100% - 24px); overflow-y: auto;
+  background: #fbfcfc; border: 1px solid #d3dadd; border-radius: 10px; padding: 12px 14px;
+  box-shadow: 0 6px 20px rgba(20, 35, 40, .1); display: flex; flex-direction: column; gap: 8px; }
+.head { display: flex; align-items: center; gap: 8px; }
+h1 { margin: 0; font-size: 17px; flex: 1; }
+h2 { margin: 6px 0 0; font-size: 14px; }
+h2 small { font-weight: normal; color: #5b676d; font-size: 12px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #c62828; }
+.dot.live { background: #2e9e57; }
+.msg, .note { margin: 0; font-size: 12.5px; color: #5b676d; }
+.note:empty { display: none; }
+.num, .imu td, .fingers span { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.chips, .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 3px 8px; border: 1px solid #d3dadd; border-radius: 10px; color: #5b676d; }
+.chip.ok { border-color: #2e9e57; color: #1b2327; }
+.chip.bad { border-color: #c62828; color: #c62828; }
+.fingers { display: grid; grid-template-columns: 52px 1fr 48px 52px; gap: 5px 8px; align-items: center; }
+.fingers span { text-align: right; color: #5b676d; }
+.fingers b { font-weight: normal; }
+.bar { height: 9px; border-radius: 4px; background: #d3dadd; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #0d6c74; }
+button { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid #d3dadd; border-radius: 7px; background: #fff; cursor: pointer; }
+button:hover { border-color: #0d6c74; }
+button.primary { background: #0d6c74; border-color: #0d6c74; color: #fff; }
+.replay { display: flex; align-items: center; gap: 8px; }
+.replay input { flex: 1; }
+.imu { border-collapse: collapse; width: 100%; }
+.imu th { font-weight: normal; color: #5b676d; font-size: 12px; text-align: right; }
+.imu td { text-align: right; padding: 1px 4px; }
+.imu td:first-child { text-align: left; font-family: inherit; color: #5b676d; }
+label { font-size: 13px; display: flex; gap: 6px; align-items: center; cursor: pointer; }

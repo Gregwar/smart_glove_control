@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart glove</title>
+<link rel="stylesheet" href="/web/viewer.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<section class="panel">
+  <div class="head"><span class="dot" id="dot"></span><h1 id="title">Smart glove</h1><span class="num" id="rate"></span></div>
+  <p class="msg" id="msg">Connecting...</p>
+  <div class="chips"><span class="chip" id="dev-flex">Flex ADC</span><span class="chip" id="dev-imu">IMU</span></div>
+
+  <h2>Fingers <small>0 = flat, 1 = fist</small></h2>
+  <div class="fingers" id="fingers"></div>
+
+  <div id="live-controls" hidden>
+    <div class="buttons">
+      <button type="button" data-cmd="flat" class="primary">Record flat hand</button>
+      <button type="button" data-cmd="fist" class="primary">Record fist</button>
+      <button type="button" data-cmd="zero">Zero heading</button>
+      <button type="button" data-cmd="reset">Clear calibration</button>
+    </div>
+    <p class="note" id="note"></p>
+  </div>
+
+  <div id="replay-controls" hidden>
+    <div class="replay">
+      <button type="button" id="play" class="primary">Pause</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0">
+      <span class="num" id="clock"></span>
+    </div>
+  </div>
+
+  <h2>IMU <small>hand axes: x little finger, y fingertips, z back of the hand</small></h2>
+  <table class="imu">
+    <tr><th></th><th>x</th><th>y</th><th>z</th></tr>
+    <tr><td>Accel (g)</td><td id="ax"></td><td id="ay"></td><td id="az"></td></tr>
+    <tr><td>Gyro (°/s)</td><td id="gx"></td><td id="gy"></td><td id="gz"></td></tr>
+  </table>
+  <p class="num" id="quat"></p>
+
+  <label><input type="checkbox" id="show-hand" checked> Show the hand</label>
+  <label><input type="checkbox" id="follow-imu" checked> Hand follows the IMU</label>
+  <label><input type="checkbox" id="show-arrow" checked> Accelerometer arrow (70 mm = 1 g)</label>
+  <p class="msg" id="footer"></p>
+</section>
+
+<script src="/web/lib/three.min.js"></script>
+<script src="/web/lib/OrbitControls.js"></script>
+<script src="/web/glove_model.js"></script>
+<script src="/web/viewer.js"></script>
+</body>
+</html>
