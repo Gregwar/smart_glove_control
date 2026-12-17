@@ -11,8 +11,10 @@ states = load_recording(filename)
 print("%d messages, %.1f seconds" % (len(states), states[-1]["time"] - states[0]["time"]))
 
 start = states[0]["time"]
+previous = start
 for state in states:
-    t = state["time"] - start
+    time.sleep(state["time"] - previous)       # wait as long as between the two readings (1/25 s)
+    previous = state["time"]
+
     roll, pitch, yaw = euler_angles(state["quaternion"])
-    print("t = %5.2f s   index %5.2f   roll %6.1f" % (t, state["flex"]["index"], roll))
-    time.sleep(1 / 50)            # the messages were recorded 50 times a second
+    print("t = %5.2f s   index %5.2f   roll %6.1f" % (state["time"] - start, state["flex"]["index"], roll))

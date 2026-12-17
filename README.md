@@ -64,16 +64,17 @@ while True:
     print(state["flex"]["index"], state["quaternion"])
 ```
 
-* `glove.read()` attend le message suivant et le renvoie. Vous recevez tous les messages, 50 par seconde.
+* `glove.read()` attend le message suivant et le renvoie. Vous recevez tous les messages, 25 par seconde.
 * `glove.latest()` renvoie le message le plus récent et saute les plus anciens. Utilisez-le si votre boucle tourne
-  moins de 50 fois par seconde (par exemple si elle trace une courbe ou pilote un robot).
+  moins de 25 fois par seconde (par exemple si elle trace une courbe ou pilote un robot).
 
 Voir `example_read.py`.
 
 ## 4. Les données
 
-Le moniteur publie l'état du gant **50 fois par seconde** avec ZeroMQ (socket PUB sur `tcp://127.0.0.1:5556`), au
-format JSON. Chaque message est un dictionnaire :
+Le moniteur publie l'état du gant **à chaque mesure reçue du gant, soit 25 fois par seconde**, avec ZeroMQ (socket
+PUB sur `tcp://127.0.0.1:5556`), au format JSON. Si le gant n'envoie rien (débranché), rien n'est publié. Chaque
+message est un dictionnaire :
 
 | Clé | Exemple | Signification |
 |---|---|---|
@@ -103,9 +104,6 @@ Le **quaternion** transforme les axes de la main en axes du monde (z vers le hau
 from smart_glove import euler_angles
 roll, pitch, yaw = euler_angles(state["quaternion"])    # en degrés
 ```
-
-Le gant mesure lui-même 25 fois par seconde ; le moniteur publie 50 fois par seconde, donc chaque mesure apparaît
-dans deux messages consécutifs (`samples` ne change que quand la mesure est nouvelle).
 
 Le pouce n'a pas de capteur monté : il n'apparaît pas dans les données.
 

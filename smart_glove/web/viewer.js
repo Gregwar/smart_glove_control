@@ -129,7 +129,7 @@
     } else {
       $("title").textContent = "Smart glove monitor";
       $("live-controls").hidden = false;
-      $("footer").textContent = "Published on ZeroMQ: " + info.zmq + ", " + info.rate + " messages per second.";
+      $("footer").textContent = "Published on ZeroMQ: " + info.zmq + ", one message per reading of the glove (" + info.rate + " per second).";
     }
     document.title = $("title").textContent;
   });

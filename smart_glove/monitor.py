@@ -4,12 +4,12 @@
     python monitor.py --port /dev/ttyACM0
     python monitor.py --simulate       # no hardware: made-up readings
 
-The state is published 50 times a second, as JSON, on tcp://<host>:5556 (ZeroMQ PUB). Read it with GloveClient.
+The state is published as JSON on tcp://<host>:5556 (ZeroMQ PUB) each time a reading arrives from the glove,
+25 times a second. Read it with GloveClient.
 """
 import argparse
 import json
 import threading
-import time
 
 import zmq
 
@@ -19,13 +19,11 @@ from .web import create_app
 
 
 def publish_loop(glove, socket):
-    period = 1.0 / RATE
-    t0 = time.monotonic()
-    n = 0
+    """Publishes the state each time a new reading arrives from the glove."""
     while True:
+        glove.new_reading.wait()
+        glove.new_reading.clear()
         socket.send_string(json.dumps(glove.state()))
-        n += 1
-        time.sleep(max(0.0, t0 + n * period - time.monotonic()))
 
 
 def main():
@@ -55,7 +53,8 @@ def main():
     app = create_app(glove.state, lambda name, _args: glove.command(name), info)
     print("Smart glove monitor")
     print("  3D view:  http://%s:%d" % (args.host, args.http_port))
-    print("  ZeroMQ:   tcp://%s:%d, %d messages per second" % (args.host, args.zmq_port, RATE))
+    print("  ZeroMQ:   tcp://%s:%d, one message per reading of the glove (%d per second)"
+          % (args.host, args.zmq_port, RATE))
     app.run(host=args.host, port=args.http_port, threaded=True)
 
 

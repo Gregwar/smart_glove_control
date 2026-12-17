@@ -114,6 +114,7 @@ class Glove:
         self.accel = [0.0, 0.0, 1.0]
         self.gyro = [0.0, 0.0, 0.0]
         self.samples = 0
+        self.new_reading = threading.Event()     # set at each reading of the glove, for the publisher
         self.last_ms = None
         self.stamps = deque(maxlen=100)
         self.history = deque(maxlen=25)          # one second of flex readings, averaged by a calibration
@@ -197,9 +198,10 @@ class Glove:
             self.accel = [s * a[k] for s, k in self.axes]
             self.gyro = [s * g[k] for s, k in self.axes]
             self.orientation.update(self.accel, self.gyro, dt)
+        self.new_reading.set()
 
     def state(self):
-        """The state of the glove, as published on ZeroMQ (see the README)."""
+        """The state of the glove, as published on ZeroMQ at each reading (see the README)."""
         with self.lock:
             now = time.monotonic()
             flex = {}

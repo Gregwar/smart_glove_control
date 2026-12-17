@@ -4,7 +4,7 @@ from smart_glove import GloveClient, euler_angles
 glove = GloveClient()
 
 while True:
-    state = glove.read()          # waits for the next message: 50 per second
+    state = glove.read()          # waits for the next reading: 25 per second
 
     flex = state["flex"]          # 0 = flat hand, 1 = fist
     roll, pitch, yaw = euler_angles(state["quaternion"])
